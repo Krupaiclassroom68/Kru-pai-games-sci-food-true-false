@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>เกมถูกหรือผิด เรื่องสารอาหาร ชุดที่ 2</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800;900&display=swap');
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:'Sarabun',sans-serif;color:#111827;min-height:100vh;
+  background:
+    radial-gradient(circle at 15% 12%, #fde04788 0, transparent 25%),
+    radial-gradient(circle at 85% 20%, #22d3ee77 0, transparent 28%),
+    radial-gradient(circle at 50% 95%, #fb718577 0, transparent 30%),
+    linear-gradient(135deg,#fff7ed,#ecfeff 48%,#fdf2f8);
+}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;background-image:radial-gradient(#0ea5e9 1px,transparent 1px),radial-gradient(#f97316 1px,transparent 1px);background-size:34px 34px,54px 54px;background-position:0 0,20px 24px}
+.wrap{width:min(1120px,94vw);margin:auto;padding:24px 0 48px;position:relative;z-index:1}
+.hero{background:linear-gradient(135deg,#ffffffdd,#fff7eddd);border:2px solid #fff;border-radius:32px;box-shadow:0 24px 70px #0f172a2b;padding:28px;position:relative;overflow:hidden}
+.hero:after{content:"⚡ 4 kcal/g • 9 kcal/g • glucose • amino acid";position:absolute;right:16px;bottom:10px;font-size:24px;font-weight:900;opacity:.13;color:#0f172a}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:#0f172a;color:#fff;font-weight:900}
+h1{font-size:clamp(32px,5.4vw,60px);line-height:1.08;margin:18px 0 8px;color:#0f172a}
+.subtitle{font-size:clamp(18px,2.2vw,24px);line-height:1.55;color:#334155}
+.nameRow{display:flex;gap:12px;align-items:center;margin-top:18px;flex-wrap:wrap}
+input{flex:1;min-width:240px;padding:16px 18px;border:3px solid #0ea5e9;border-radius:18px;font-size:21px;font-weight:800;outline:none;background:#fff;color:#0f172a}
+button{border:0;border-radius:18px;padding:15px 20px;font-family:inherit;font-size:19px;font-weight:900;cursor:pointer;color:#082f49;background:linear-gradient(135deg,#fde047,#67e8f9);box-shadow:0 8px 0 #0284c7,0 18px 30px #0f172a30;transition:.12s}
+button:hover{transform:translateY(-2px)}button:active{transform:translateY(5px);box-shadow:0 3px 0 #0284c7,0 8px 18px #0f172a30}
+.hidden{display:none!important}
+.sticky{position:sticky;top:0;z-index:5;margin:16px 0;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;background:#0f172af2;color:#fff;border-radius:22px;padding:12px 14px;box-shadow:0 12px 30px #0f172a33}
+.pill{padding:9px 13px;border-radius:999px;background:#ffffff18;border:1px solid #ffffff33;font-weight:900}
+.list{display:grid;gap:14px;margin-top:16px}
+.item{display:grid;grid-template-columns:1fr 230px 54px;gap:12px;align-items:center;background:linear-gradient(135deg,#ffffff,#f8fafc);border:2px solid #dbeafe;border-radius:24px;padding:16px;box-shadow:0 14px 28px #0f172a17}
+.qText{font-size:clamp(18px,2.2vw,23px);font-weight:800;line-height:1.45;color:#172033}
+.choose{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choice{box-shadow:none;padding:12px 10px;border-radius:14px;font-size:18px;background:#e0f2fe;color:#075985;border:2px solid #7dd3fc}
+.choice.false{background:#ffe4e6;color:#9f1239;border-color:#fda4af}
+.choice.selected{outline:4px solid #facc15;background:linear-gradient(135deg,#fde047,#86efac);color:#0f172a}
+.mark{width:48px;height:48px;border-radius:15px;border:3px solid #cbd5e1;background:#fff;display:grid;place-items:center;font-size:29px;font-weight:900}
+.mark.ok{border-color:#22c55e;background:#dcfce7;color:#15803d}
+.mark.bad{border-color:#ef4444;background:#fee2e2;color:#b91c1c}
+.footer{margin-top:20px;background:#0f172a;color:#fff;border-radius:28px;padding:24px;text-align:center;box-shadow:0 18px 50px #0f172a44}
+.scoreBig{font-size:clamp(44px,8vw,86px);font-weight:900;color:#fde047;text-shadow:0 0 20px #facc15aa}
+.resultText{font-size:clamp(22px,3vw,34px);font-weight:900;margin:8px 0 18px}
+.review{display:grid;gap:10px;text-align:left;margin-top:18px}
+.reviewLine{background:#ffffff12;border:1px solid #ffffff24;border-radius:16px;padding:12px;line-height:1.45}
+.correct{color:#86efac;font-weight:900}.wrong{color:#fda4af;font-weight:900}
+@media(max-width:760px){.item{grid-template-columns:1fr}.mark{justify-self:end}.sticky{top:0;border-radius:0 0 22px 22px;margin-left:-3vw;margin-right:-3vw}}
+@media print{body{background:#fff;color:#000}body:before,.noPrint{display:none!important}.wrap{width:100%;padding:0}.hero,.item,.footer{box-shadow:none;border:1px solid #999;background:#fff;color:#000}.reviewLine{border:1px solid #999;background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section id="start" class="hero">
+<div class="badge">🧪 Kru Pai Classroom • Nutrition Challenge Set 2</div>
+<h1>เกมถูกหรือผิด เรื่องสารอาหาร ชุดที่ 2</h1>
+<p class="subtitle">ชุดยากขึ้น 30 ข้อ: พลังงาน 4/9 kcal, ลำดับการใช้พลังงาน, ผลผลิตหลังย่อย, เอนไซม์ และการทดสอบสารอาหาร ✨</p>
+<div class="nameRow"><input id="studentName" placeholder="พิมพ์ชื่อนักเรียน..." /><button onclick="startGame()">เริ่มเกม</button></div>
+</section>
+
+<section id="game" class="hidden">
+<div class="sticky noPrint">
+<div class="pill" id="playerShow">ผู้เล่น: -</div>
+<div class="pill" id="progressShow">ทำแล้ว 0/30</div>
+<button onclick="checkScore()">ตรวจคะแนน</button>
+</div>
+<div class="list" id="list"></div>
+<div class="footer noPrint">
+<button onclick="checkScore()">ตรวจคะแนน</button>
+<button onclick="restart()" style="margin-left:8px;background:linear-gradient(135deg,#e0e7ff,#c084fc);box-shadow:0 8px 0 #7c3aed,0 18px 30px #0f172a30">เริ่มใหม่</button>
+</div>
+</section>
+
+<section id="result" class="footer hidden">
+<h1 style="color:white;margin-top:0">สรุปคะแนน</h1>
+<div id="resultName" class="subtitle" style="color:#dbeafe"></div>
+<div class="scoreBig" id="scoreBig"></div>
+<div class="resultText" id="resultText"></div>
+<button class="noPrint" onclick="window.print()">พิมพ์ / บันทึกเป็น PDF</button>
+<button class="noPrint" onclick="restart()" style="margin-left:8px;background:linear-gradient(135deg,#e0e7ff,#c084fc);box-shadow:0 8px 0 #7c3aed,0 18px 30px #0f172a30">กลับหน้าแรก</button>
+<div class="review" id="review"></div>
+</section>
+</div>
+
+<script>
+const questions = [{"text": "ร่างกายใช้คาร์โบไฮเดรตเป็นแหล่งพลังงานลำดับแรกก่อนสารอาหารอื่นโดยทั่วไป", "answer": true, "explain": "คาร์โบไฮเดรตถูกย่อยเป็นกลูโคสและใช้เป็นพลังงานหลักได้รวดเร็ว"}, {"text": "ไขมันให้พลังงานประมาณ 9 กิโลแคลอรีต่อกรัม", "answer": true, "explain": "ไขมันให้พลังงานสูง ประมาณ 9 kcal/g มากกว่าคาร์โบไฮเดรตและโปรตีน"}, {"text": "คาร์โบไฮเดรตและโปรตีนให้พลังงานประมาณ 4 กิโลแคลอรีต่อกรัม", "answer": true, "explain": "คาร์โบไฮเดรตและโปรตีนให้พลังงานใกล้เคียงกันคือประมาณ 4 kcal/g"}, {"text": "ไขมันเมื่อย่อยสมบูรณ์จะได้กรดอะมิโนเป็นหลัก", "answer": false, "explain": "ไขมันย่อยแล้วได้กรดไขมันและกลีเซอรอล ส่วนโปรตีนย่อยแล้วได้กรดอะมิโน"}, {"text": "โปรตีนเมื่อย่อยสมบูรณ์จะได้กรดอะมิโน", "answer": true, "explain": "โปรตีนประกอบด้วยหน่วยย่อยคือกรดอะมิโน"}, {"text": "แป้งเมื่อย่อยสมบูรณ์จะได้กลูโคส", "answer": true, "explain": "แป้งเป็นคาร์โบไฮเดรตเชิงซ้อน ย่อยจนเป็นน้ำตาลโมเลกุลเดี่ยว เช่น กลูโคส"}, {"text": "น้ำดีเป็นเอนไซม์ที่ย่อยไขมันโดยตรง", "answer": false, "explain": "น้ำดีไม่ใช่เอนไซม์ แต่ช่วยทำให้ไขมันแตกเป็นหยดเล็ก ๆ เพื่อให้เอนไซม์ทำงานดีขึ้น"}, {"text": "เอนไซม์อะไมเลสในน้ำลายเริ่มย่อยแป้งตั้งแต่ในปาก", "answer": true, "explain": "อะไมเลสช่วยย่อยแป้งให้เป็นน้ำตาลที่เล็กลง"}, {"text": "เอนไซม์เพปซินในกระเพาะอาหารช่วยย่อยโปรตีน", "answer": true, "explain": "เพปซินทำงานในสภาพกรดของกระเพาะอาหารและย่อยโปรตีน"}, {"text": "เอนไซม์ไลเปสเกี่ยวข้องกับการย่อยไขมัน", "answer": true, "explain": "ไลเปสช่วยย่อยไขมันให้เป็นกรดไขมันและกลีเซอรอล"}, {"text": "วิตามินเป็นสารอาหารที่ให้พลังงานสูงมากเหมือนไขมัน", "answer": false, "explain": "วิตามินไม่ให้พลังงานโดยตรง แต่ช่วยควบคุมการทำงานของร่างกาย"}, {"text": "แร่ธาตุไม่ให้พลังงานโดยตรง แต่จำเป็นต่อการทำงานของร่างกาย", "answer": true, "explain": "แร่ธาตุ เช่น แคลเซียม เหล็ก ไอโอดีน มีหน้าที่เฉพาะในร่างกาย"}, {"text": "วิตามินซีช่วยป้องกันเลือดออกตามไรฟัน", "answer": true, "explain": "การขาดวิตามินซีอาจทำให้เลือดออกตามไรฟัน"}, {"text": "วิตามินดีช่วยให้ร่างกายดูดซึมแคลเซียมได้ดีขึ้น", "answer": true, "explain": "วิตามินดีสัมพันธ์กับการดูดซึมแคลเซียมและความแข็งแรงของกระดูก"}, {"text": "แคลเซียมมีความสำคัญต่อกระดูกและฟัน", "answer": true, "explain": "แคลเซียมเป็นแร่ธาตุหลักในกระดูกและฟัน"}, {"text": "ธาตุเหล็กเกี่ยวข้องกับการสร้างฮีโมโกลบินในเม็ดเลือดแดง", "answer": true, "explain": "ฮีโมโกลบินมีธาตุเหล็กเป็นส่วนประกอบสำคัญในการลำเลียงออกซิเจน"}, {"text": "ไอโอดีนจำเป็นต่อการทำงานของต่อมไทรอยด์", "answer": true, "explain": "ไอโอดีนใช้สร้างฮอร์โมนไทรอยด์ หากขาดอาจเกิดคอพอก"}, {"text": "การทดสอบแป้งใช้สารละลายไอโอดีน และถ้ามีแป้งจะเปลี่ยนเป็นสีน้ำเงินม่วง", "answer": true, "explain": "ไอโอดีนเป็นสารทดสอบแป้ง"}, {"text": "การทดสอบน้ำตาลรีดิวซ์ใช้สารละลายเบเนดิกต์และต้องให้ความร้อน", "answer": true, "explain": "เบเนดิกต์เมื่อทำปฏิกิริยากับน้ำตาลรีดิวซ์หลังให้ความร้อนจะเปลี่ยนสี"}, {"text": "อาหารที่มีโปรตีนสูงสามารถทดสอบด้วยไอโอดีนแล้วต้องเปลี่ยนเป็นสีน้ำเงินม่วง", "answer": false, "explain": "ไอโอดีนใช้ทดสอบแป้ง ไม่ใช่โปรตีน"}, {"text": "ถ้าร่างกายได้รับพลังงานมากกว่าที่ใช้ พลังงานส่วนเกินอาจสะสมเป็นไขมัน", "answer": true, "explain": "พลังงานส่วนเกินสามารถสะสมในรูปไขมันในร่างกาย"}, {"text": "ใยอาหารให้พลังงานสูงและเป็นแหล่งพลังงานหลักของร่างกาย", "answer": false, "explain": "ใยอาหารช่วยการขับถ่าย แต่ไม่ใช่แหล่งพลังงานหลัก"}, {"text": "น้ำช่วยลำเลียงสารอาหารและช่วยควบคุมอุณหภูมิของร่างกาย", "answer": true, "explain": "น้ำเป็นส่วนประกอบสำคัญของเลือดและช่วยระบายความร้อน"}, {"text": "อาหารทอดมาก ๆ มักมีไขมันสูง จึงให้พลังงานสูง", "answer": true, "explain": "การทอดทำให้อาหารดูดซับน้ำมัน ซึ่งเป็นไขมันที่ให้พลังงานสูง"}, {"text": "ถ้าขาดโปรตีนมาก เด็กอาจเจริญเติบโตช้าและซ่อมแซมร่างกายได้ไม่ดี", "answer": true, "explain": "โปรตีนจำเป็นต่อการเจริญเติบโตและซ่อมแซมเนื้อเยื่อ"}, {"text": "คาร์โบไฮเดรตทุกชนิดย่อยไม่ได้และขับออกจากร่างกายทั้งหมด", "answer": false, "explain": "คาร์โบไฮเดรตหลายชนิด เช่น แป้งและน้ำตาล ย่อยและดูดซึมได้"}, {"text": "น้ำตาลกลูโคสสามารถถูกดูดซึมเข้าสู่เลือดได้ที่ลำไส้เล็ก", "answer": true, "explain": "ลำไส้เล็กเป็นบริเวณสำคัญในการดูดซึมสารอาหาร"}, {"text": "กรดไขมันและกลีเซอรอลเป็นผลผลิตจากการย่อยไขมัน", "answer": true, "explain": "ไขมันถูกย่อยเป็นกรดไขมันและกลีเซอรอล"}, {"text": "กรดอะมิโนเป็นผลผลิตจากการย่อยคาร์โบไฮเดรต", "answer": false, "explain": "กรดอะมิโนเป็นผลผลิตจากการย่อยโปรตีน ส่วนคาร์โบไฮเดรตย่อยเป็นน้ำตาลโมเลกุลเดี่ยว"}, {"text": "การกินอาหารหลากหลายช่วยลดโอกาสขาดสารอาหารบางชนิด", "answer": true, "explain": "อาหารแต่ละชนิดมีสารอาหารต่างกัน การกินหลากหลายช่วยให้ได้รับครบถ้วน"}];
+let answers = Array(questions.length).fill(null);
+let student = "";
+let audioCtx;
+function beep(type='click'){
+try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const now=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);let f=520,d=.06;if(type==='ok'){f=880;d=.10}if(type==='bad'){f=190;d=.16}if(type==='finish'){f=660;d=.12}o.frequency.setValueAtTime(f,now);o.frequency.exponentialRampToValueAtTime(f*1.55,now+d);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.20,now+.01);g.gain.exponentialRampToValueAtTime(.0001,now+d);o.start(now);o.stop(now+d+.02);if(type==='finish'){setTimeout(()=>beep('ok'),130);setTimeout(()=>beep('ok'),260)}}catch(e){}
+}
+function startGame(){student=document.getElementById('studentName').value.trim()||"นักเรียน";document.getElementById('start').classList.add('hidden');document.getElementById('game').classList.remove('hidden');document.getElementById('result').classList.add('hidden');document.getElementById('playerShow').textContent="ผู้เล่น: "+student;beep('finish');renderList();}
+function renderList(){const list=document.getElementById('list');list.innerHTML="";questions.forEach((q,i)=>{const selected=answers[i];const markClass=selected===null?"":(selected===q.answer?" ok":" bad");const markText=selected===null?"":(selected===q.answer?"✓":"✕");const item=document.createElement('div');item.className="item";item.id="q"+i;item.innerHTML=`<div class="qText">${i+1}. ${q.text}</div><div class="choose"><button class="choice ${selected===true?'selected':''}" onclick="chooseAns(${i}, true)">ถูก</button><button class="choice false ${selected===false?'selected':''}" onclick="chooseAns(${i}, false)">ผิด</button></div><div class="mark${markClass}">${markText}</div>`;list.appendChild(item);});updateProgress();}
+function chooseAns(index,value){answers[index]=value;const ok=value===questions[index].answer;beep(ok?'ok':'bad');renderList();setTimeout(()=>{const next=document.getElementById('q'+Math.min(index+1,questions.length-1));if(next&&index<questions.length-1)next.scrollIntoView({behavior:'smooth',block:'center'});},80);}
+function updateProgress(){const done=answers.filter(a=>a!==null).length;document.getElementById('progressShow').textContent=`ทำแล้ว ${done}/${questions.length}`;}
+function checkScore(){beep('finish');const score=answers.reduce((s,a,i)=>s+(a===questions[i].answer?1:0),0);document.getElementById('result').classList.remove('hidden');document.getElementById('resultName').textContent="ชื่อนักเรียน: "+student;document.getElementById('scoreBig').textContent=score+" / "+questions.length;const pct=Math.round(score/questions.length*100);document.getElementById('resultText').textContent=pct>=80?"🏆 ผ่านเกณฑ์ เยี่ยมมาก!":"🔥 ยังไม่ผ่าน ลองทบทวนอีกครั้งนะ";const review=document.getElementById('review');review.innerHTML="";questions.forEach((q,i)=>{const user=answers[i],ok=user===q.answer;const div=document.createElement('div');div.className="reviewLine";div.innerHTML=`<b>ข้อ ${i+1}.</b> ${q.text}<br><span class="${ok?'correct':'wrong'}">${ok?'✓ ถูก':'✕ ผิด/ยังไม่ได้ตอบ'}</span> | นักเรียนเลือก: ${user===null?'-':(user?'ถูก':'ผิด')} | เฉลย: <b>${q.answer?'ถูก':'ผิด'}</b><br><span style="color:#dbeafe">${q.explain}</span>`;review.appendChild(div);});document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});}
+function restart(){answers=Array(questions.length).fill(null);document.getElementById('studentName').value="";document.getElementById('game').classList.add('hidden');document.getElementById('result').classList.add('hidden');document.getElementById('start').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body>
+</html>
